@@ -1,6 +1,6 @@
 /*
   Name: Jakub Szymczak
-  Lab: 11
+  Lab: 12
 */
 const name = "Ada";
 let labsCompleted = 6;
@@ -31,6 +31,12 @@ if (likeBtn) {
     console.warn("like-btn not found on this page");
 }
 */
+function formatLikes(value) {
+    if (typeof value === "string") {
+        return `${parseInt(value, 10)} likes`;
+    }
+    return `${value} likes`;
+}
 const LikeCounter = {
     likes: Number(localStorage.getItem("likes")) || 0,
     increment() {
@@ -45,16 +51,28 @@ const LikeCounter = {
     }
 };
 LikeCounter.render();
-if (likeBtn) {
+if (likeBtn && likeCount) {
     likeBtn.addEventListener("click", function () {
         LikeCounter.increment();
     });
 }
+else {
+    console.warn("Like button or count element missing from the page");
+}
 const themeBtn = document.querySelector("#theme-btn");
+function getStoredTheme() {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+}
+function applyStoredTheme() {
+    if (getStoredTheme() === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+}
+applyStoredTheme();
 if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-        document.body.classList.toggle("dark");
-        const isDark = document.body.classList.contains("dark");
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
         localStorage.setItem("theme", isDark ? "dark" : "light");
     });
 }
@@ -134,15 +152,17 @@ if (locationBtn && locationDisplay) {
             return;
         }
         navigator.geolocation.getCurrentPosition(function (position) {
-            const lat = position.coords.latitude.toFixed(2);
-            const lon = position.coords.longitude.toFixed(2);
-            locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+            const here = {
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude,
+                accuracy: position.coords.accuracy
+            };
+            locationDisplay.textContent = `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
         }, function (error) {
             locationDisplay.textContent = "Location access was denied.";
             console.warn(error);
         });
     });
 }
-console.log("JavaScript is running!");
 export {};
 //# sourceMappingURL=script.js.map
