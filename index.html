@@ -1,6 +1,6 @@
 <!--
     Name: Jakub Szymczak
-    Lab: 8
+    Lab: 13
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -77,7 +77,15 @@
         <p id="fact-display">Click the button to fetch a fact.</p>
         <button id="location-btn">Share My Location</button>
         <p id="location-display"></p>
+
+        <h2>Vue Demo (separate from the counter above)</h2>
+        <div id="vue-demo">
+            <p>{{likes}} likes</p>
+            <p v-if="likes >= 5">Thanks for all the love!</p>
+            <button @click="increment">Like this page</button>
+        </div>
     </main>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script type="module" src="dist/script.js"></script>
 </body>
 </html>

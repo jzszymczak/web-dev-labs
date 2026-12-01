@@ -1,6 +1,6 @@
 /*
   Name: Jakub Szymczak
-  Lab: 12
+  Lab: 13
 */
 const name = "Ada";
 let labsCompleted = 6;
@@ -72,7 +72,7 @@ applyStoredTheme();
 if (themeBtn) {
     themeBtn.addEventListener("click", function () {
         document.body.classList.toggle("dark-mode");
-        const isDark = document.body.classList.contains("dark-mode");
+        const isDark = document.body.classList.contains("dark");
         localStorage.setItem("theme", isDark ? "dark" : "light");
     });
 }
@@ -164,5 +164,18 @@ if (locationBtn && locationDisplay) {
         });
     });
 }
+
+const {createApp} = Vue;    
+
+createApp({
+    data() {
+        return { likes: 0 };
+    },
+    methods: {
+        increment() {
+            this.likes++;
+        }
+    }
+}).mount("#vue-demo");
 export {};
 //# sourceMappingURL=script.js.map
